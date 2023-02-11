@@ -1,5 +1,5 @@
 # ISOF Signbank Wiki
 
 ## [[Home]]
-## [Installation](Install)
+## [Installation and Setup](Install)
 ## [Fixing Problems](Problems)
