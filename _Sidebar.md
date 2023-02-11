@@ -2,3 +2,4 @@
 
 ## [[Home]]
 ## [Installation](Install)
+## [Fixing Problems](Problems)
