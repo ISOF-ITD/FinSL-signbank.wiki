@@ -146,7 +146,7 @@ Starting development server at http://0.0.0.0:8080/
 Quit the server with CONTROL-C.
 ```
 
-In these cases, press Ctrl-C and run:
+In these cases, press Ctrl-C, then run:
 
 ``` sh
 python bin/develop.py migrate
