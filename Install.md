@@ -11,7 +11,7 @@ chapter of the documentation for [FinSL-signbank][].
 ## <a id=f8a>1. Download the Signbank Sources</a> ##
 
 First, find the signbank you want to install and download it. There are a lot
-of them on Github, and in this guide I’ll assume you’ll download it from there
+of them on GitHub, and in this guide I’ll assume you’ll download it from there
 (though most of the stuff below should apply to most signbanks, regardless of
 where you downloaded it from).
 
@@ -27,7 +27,7 @@ There exists many Signbanks to choose from:
   * [Isof Signbank](https://github.com/ISOF-ITD/FinSL-signbank) ([website](https://frigg.isof.se/teckenlistan/dictionary/public/translation/))
   * [Stockholm University Signbank](https://github.com/zrajm/FinSL-signbank) ([website](https://signbank.ling.su.se/))
   * [Finnish Signbank](https://github.com/Signbank/FinSL-signbank.git) ([website](https://signbank.csc.fi/))
-  * [The Github Signbank Organization](https://github.com/orgs/Signbank/repositories) (has a list of additional Signbanks)
+  * [The GitHub Signbank Organization](https://github.com/orgs/Signbank/repositories) (has a list of additional Signbanks)
 
 **Note:** [Building a non-default branch.](Problems#c0a)
 
