@@ -4,6 +4,7 @@
 * [Installation and Setup](Install)
 * [Running Signbank](Running)
 * [Talking to the Database](Database)
+* [Translations](Translation)
 * [Fixing Problems](Problems)
 
 <!--[eof]-->
