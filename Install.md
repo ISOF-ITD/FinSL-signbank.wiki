@@ -18,7 +18,9 @@ where you downloaded it from).
 Here I’ll fetch the Isof Signbank (*Isof* is an abbreviation for “Institutet
 för språk och folkminnen” – a Swedish government agency):
 
-    git clone https://github.com/ISOF-ITD/FinSL-signbank.git
+``` sh
+git clone https://github.com/ISOF-ITD/FinSL-signbank.git
+```
 
 There exists many Signbanks to choose from:
 
@@ -56,8 +58,10 @@ environment).
 To create the virtual environment, go to the signbank directory (e.g.
 `finsl-signbank`) and from there run:
 
-    virtualenv -ppython3 venv      # alternative: python3 -m venv venv
-    source venv/bin/activate
+``` sh
+virtualenv -ppython3 venv      # alternative: python3 -m venv venv
+source venv/bin/activate
+```
 
 Either the `virtualenv` or `venv` techniques should work interchangeably
 (AFAIK). (The `virtualenv` command also makes sure the binary `python` is
@@ -71,11 +75,13 @@ wasn’t admin, in which case I managed to get by just fine using `virtualenv`
 
 ## <a id=c40>3. Install Required Python Modules</a> ##
 
-    source venv/bin/activate
-    #pip install wheel                        # if install fails
-    pip install -r requirements.txt
-    pip install django-debug-toolbar          # need for db later
-    pip install docutils
+``` sh
+source venv/bin/activate
+#pip install wheel                        # if install fails
+pip install -r requirements.txt
+pip install django-debug-toolbar          # need for db later
+pip install docutils
+```
 
 **Note:** If you get the error `error: invalid command 'bdist_wheel'` when
 installing the requirements, this might be solved by first installing the
@@ -103,9 +109,11 @@ seem to be autodetected).
 
 The following files need to be edited:
 
-    signbank/settings/base.py
-    signbank/settings/production.py
-    signbank/settings/settings_secret.py
+``` sh
+signbank/settings/base.py
+signbank/settings/production.py
+signbank/settings/settings_secret.py
+```
 
 
 ### <a id=8cb>3.1. `signbank/settings/base.py`</a> ###
@@ -114,44 +122,50 @@ Here you’ll need to configure the timezone and default (UI?) language.
 
 Modified settings in `signbank/settings/base.py`:
 
-     #: A string representing the time zone for this installation.
-    -TIME_ZONE = 'Europe/Helsinki'
-    +TIME_ZONE = 'Europe/Stockholm'
+``` diff
+ #: A string representing the time zone for this installation.
+-TIME_ZONE = 'Europe/Helsinki'
++TIME_ZONE = 'Europe/Stockholm'
 
-     #: A string representing the language code for this installation. This should be in standard language ID format.
-     #: For example, U.S. English is "en-us".
-    -LANGUAGE_CODE = 'fi'
-    +LANGUAGE_CODE = 'en-us'
+ #: A string representing the language code for this installation. This should be in standard language ID format.
+ #: For example, U.S. English is "en-us".
+-LANGUAGE_CODE = 'fi'
++LANGUAGE_CODE = 'en-us'
 
-    +# FIXME: change this? Or WSGI_FILE? (see https://finsl-signbank.readthedocs.io/en/latest/installation.html)
-     # The full Python path of the WSGI application object that Django's built-in servers (e.g. runserver) will use.
-     WSGI_APPLICATION = 'signbank.wsgi.application'
++# FIXME: change this? Or WSGI_FILE? (see https://finsl-signbank.readthedocs.io/en/latest/installation.html)
+ # The full Python path of the WSGI application object that Django's built-in servers (e.g. runserver) will use.
+ WSGI_APPLICATION = 'signbank.wsgi.application'
+```
 
 
 ### <a id=128>3.2. `signbank/settings/production.py`</a> ###
 
 Settings changed in `signbank/settings/production.py`:
 
-     #: IMPORTANT: The hostname that this signbank runs on, this prevents HTTP Host header attacks
-    -ALLOWED_HOSTS = ['signbank.csc.fi']
-    +ALLOWED_HOSTS = ['signbank.ling.su.se']
+``` diff
+ #: IMPORTANT: The hostname that this signbank runs on, this prevents HTTP Host header attacks
+-ALLOWED_HOSTS = ['signbank.csc.fi']
++ALLOWED_HOSTS = ['signbank.ling.su.se']
+```
 
 **Note:** [`ALLOWED_HOSTS` *may not contain a port number*.](Problems#b27)
 
-     # A list of directories where Django looks for translation files.
-     LOCALE_PATHS = (
-    -    '/home/signbank/signbank-fi/locale',
-    +    '/home/stsbank/finsl-signbank/locale',
-     )
+``` diff
+ # A list of directories where Django looks for translation files.
+ LOCALE_PATHS = (
+-    '/home/signbank/signbank-fi/locale',
++    '/home/stsbank/finsl-signbank/locale',
+ )
 
-     #: The absolute path to the directory where collectstatic will collect static files for deployment.
-     #: Example: "/var/www/example.com/static/"
-    -STATIC_ROOT = '/var/www/signbank/static/'
-    +STATIC_ROOT = '/home/stsbank/finsl-signbank/signbank/static/'
+ #: The absolute path to the directory where collectstatic will collect static files for deployment.
+ #: Example: "/var/www/example.com/static/"
+-STATIC_ROOT = '/var/www/signbank/static/'
++STATIC_ROOT = '/home/stsbank/finsl-signbank/signbank/static/'
 
-     #: Absolute filesystem path to the directory that will hold user-uploaded files.
-    -MEDIA_ROOT = '/var/www/signbank/media/'
-    +MEDIA_ROOT = '/home/stsbank/finsl-signbank/media/'
+ #: Absolute filesystem path to the directory that will hold user-uploaded files.
+-MEDIA_ROOT = '/var/www/signbank/media/'
++MEDIA_ROOT = '/home/stsbank/finsl-signbank/media/'
+```
 
 `STATIC_ROOT` is a directory containing files checked out from signbank git
 repo, while `MEDIA_ROOT` contain media files belonging to your own database
@@ -162,30 +176,34 @@ content (i.e. stuff you fill in yourself).
 
 Copy the `secret_settings.py` template:
 
-    cd signbank/settings
-    cp -a settings_secret.py.template settings_secret.py
+``` sh
+cd signbank/settings
+cp -a settings_secret.py.template settings_secret.py
+```
 
 And modify the settings. To generate a new secret key use
 https://miniwebtool.com/django-secret-key-generator/.
 
-     #: Make this unique, and don't share it with anybody. This is used to provide cryptographic signing.
-    -SECRET_KEY = 'INSERT_$$$$_YOUR_%%%%_SECRET_@@@@_KEY_%%%%%%_HERE'
-    +SECRET_KEY = '<SOMETHING ELSE>'
+``` diff
+ #: Make this unique, and don't share it with anybody. This is used to provide cryptographic signing.
+-SECRET_KEY = 'INSERT_$$$$_YOUR_%%%%_SECRET_@@@@_KEY_%%%%%%_HERE'
++SECRET_KEY = '<SOMETHING ELSE>'
 
-     #: A list of all the people who get code error notifications. When DEBUG=False and a view raises an exception,
-     #: Django will email these people with the full exception information.
-     ADMINS = (
-    -    ('Firstname Lastname', 'your.email@address.com'),
-    +    ('zrajm', 'sts-signbank@example.com')
-     )
+ #: A list of all the people who get code error notifications. When DEBUG=False and a view raises an exception,
+ #: Django will email these people with the full exception information.
+ ADMINS = (
+-    ('Firstname Lastname', 'your.email@address.com'),
++    ('zrajm', 'sts-signbank@example.com')
+ )
 
-     DATABASES = {
-         'default': {
-             'ENGINE': 'django.db.backends.sqlite3',
-    -        'NAME': '/path/to/signbank.db',
-    +        'NAME': '/home/stsbank/finsl-signbank/signbank/dictionary/migrations/signbank.db',
-         }
+ DATABASES = {
+     'default': {
+         'ENGINE': 'django.db.backends.sqlite3',
+-        'NAME': '/path/to/signbank.db',
++        'NAME': '/home/stsbank/finsl-signbank/signbank/dictionary/migrations/signbank.db',
      }
+ }
+```
 
 
 ## <a id=7e9>5. Setting Up the Database</a> ##
@@ -196,8 +214,10 @@ construct, the structure of the database. To quote the FinSL-signbank docs on
 migrations for django flatpages app to add translation fields with
 django-modeltranslation”. Let’s run them using:
 
-    source venv/bin/activate
-    python bin/develop.py makemigrations
+``` sh
+source venv/bin/activate
+python bin/develop.py makemigrations
+```
 
 (When using an SQLite database and after running `makemigrations`, the database
 file is created but is zero bytes in siz). – Possibly this command populates
@@ -207,8 +227,10 @@ Next (following the [FinSL-Signbank docs](https://finsl-signbank.readthedocs.io/
 command to apply the ‘migrations’ we previously created and ‘Load fixture for
 flatpages:’
 
-    python bin/develop.py migrate
-    python bin/develop.py loaddata flatpages_initial_data
+``` sh
+python bin/develop.py migrate
+python bin/develop.py loaddata flatpages_initial_data
+```
 
 (In my SQLite scenario, the above `migrate` command adds data to the database,
 growing my database file from zero to about 700K in size.)
@@ -226,8 +248,10 @@ You will need a Django admin user, which is created using Django subcommand
 already a configured superuser the username prompt will include `(leave blank
 to use 'USERNAME')`.
 
-    source venv/bin/activate
-    python bin/develop.py createsuperuser
+``` sh
+source venv/bin/activate
+python bin/develop.py createsuperuser
+```
 
 Congratulations! Your signbank is now installed, next you should: [Start your
 Signbank](Running#e7e).
@@ -242,8 +266,10 @@ CSS file the frontend was trying to load could be found in one of the
 site-package directories created during the pip installation. In the end I did
 the following to resolve the situation:
 
-    cd finsl-signbank/signbank/static/
-    ln -s ../../venv/lib/python3.5/site-packages/django/contrib/*/static/* .
+``` sh
+cd finsl-signbank/signbank/static/
+ln -s ../../venv/lib/python3.5/site-packages/django/contrib/*/static/* .
+```
 
 This symlinks from the static directory for the relevant packages (which were
 only two, namely `gis` and `admin`). After this the admin pages loaded just
@@ -256,10 +282,14 @@ Clicking the ‘DOCUMENTATION’ link of the admin page gave me an error message
 saying that the documentation requires the `docutils` package. So I installed
 that using the following command:
 
-    pip install docutils
+``` sh
+pip install docutils
+```
 
 And then killed and restarted Django with:
 
-    python bin/production.py runserver 0.0.0.0:8080
+``` sh
+python bin/production.py runserver 0.0.0.0:8080
+```
 
 <!--[eof]-->
