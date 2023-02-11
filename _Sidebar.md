@@ -6,5 +6,6 @@
 * [Talking to the Database](Database)
 * [Translations](Translation)
 * [Fixing Problems](Problems)
+* [References](References)
 
 <!--[eof]-->
