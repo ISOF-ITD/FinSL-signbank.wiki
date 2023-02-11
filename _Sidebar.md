@@ -5,6 +5,7 @@
 * [Running Signbank](Running)
 * [Talking to the Database](Database)
 * [Translations](Translation)
+* [Other Stuff](Other)
 * [Fixing Problems](Problems)
 * [References](References)
 
