@@ -75,6 +75,22 @@ Additional information for each subcommand can be obtained using:
 python bin/develop.py help SUBCOMMAND
 ```
 
+## <a id=d4f>`compilemessages` Fail (`CommandError: Can't find msgfmt.`)</a> ##
+
+If you, upon trying to run `compilemessages` (to bring in translations), get
+the following error message:
+
+```
+$ bin/develop.py compilemessages --locale sv
+CommandError: Can't find msgfmt. Make sure you have GNU gettext tools 0.15 or newer installed.
+```
+
+You probably need to install the GNU GetText Apt package, like so:
+
+```
+sudo apt install gettext
+```
+
 
 ## <a id=e02>`makemigrations` Fail (`cannot import name 'ugettext_lazy'`)</a> ##
 

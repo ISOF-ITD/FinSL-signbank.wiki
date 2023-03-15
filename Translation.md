@@ -61,4 +61,6 @@ following command (the `--locale sv` option is optional, if not used then
 python bin/develop.py compilemessages --locale sv
 ```
 
+**Note:** [How to fix the 'Can't find msgfmt' failure.](Problems#d4f)
+
 <!--[eof]-->
