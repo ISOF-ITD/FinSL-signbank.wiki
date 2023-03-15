@@ -14,6 +14,14 @@ source venv/bin/activate
 python bin/develop.py runserver localhost:8000
 ```
 
+Or, using the flag `--insecure`, which allows static files to be transferred
+using http://, rather than the https:// protocol.
+
+``` sh
+source venv/bin/activate
+python bin/develop.py runserver --insecure
+```
+
 And then access your Signbank through: [`http://localhost:8000/`](http://localhost:8000/). – This is
 fine for development, or testing that you’ve managed to set everything up
 correctly (or at least well enough for it to run). If your plan is to set up a
