@@ -1,0 +1,1 @@
+This is a wiki for the Signbank software used by [The Institute for Language and Folklore](https://www.isof.se/), a fork of [FinSL-Signbank](https://github.com/Signbank/FinSL-signbank) which used by [Societal Dictionary Swedish–Swedish Sign Language](https://www.isof.se/stod-och-sprakrad/spraktjanster/samhallsordlista-svenska-svenskt-teckensprak).
