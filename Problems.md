@@ -185,6 +185,19 @@ Applying notifications.0008_index_together_recipient_unread... OK
 Applying video.0002_auto_20200125_1039... OK
 ```
 
+## <a id=ea0>Installing an Older Pip Package</a> ##
+
+When installing the Isof Signbank (which forked from the FinSL-signbank in
+January 2018) for the purpose of upgrading it, I needed some install some truly
+ancient Django packages for it to work. Just installing packages with pip,
+without specifying the version number automatically pulls in the latest
+versions and their dependencies – i.e. upgrades Django to the latest version as
+well, something that did not play well with the signbank in question.
+
+``` sh
+pip install django-debug-toolbar==1.9
+```
+
 
 ## <a id=c0a>Checking Out a Different Branch in Git</a> ##
 

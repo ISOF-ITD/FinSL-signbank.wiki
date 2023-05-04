@@ -12,6 +12,9 @@ development and production)
 [**Talking to the Database**](Database) – Information relating to the setup of
 the database.
 
+[**Updating the Codebase**](Updating) – Describes how to pull in the latest
+updates from the upstream repository.
+
 [**Translations**](Translation) – How to translate the signbank interface.
 (This is basically about how translations are handled in Django.)
 
