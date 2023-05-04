@@ -1,5 +1,5 @@
-Welcome to the [Isof-signbank] wiki! And this wiki is about the setup,
-maintenance and updating of our the Isof-signbank.
+Welcome to the [Isof-signbank] wiki! This wiki is about the setup, maintenance
+and updating of the Isof-signbank.
 
 -------------------------------------------------------------------------------
 
