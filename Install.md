@@ -208,37 +208,61 @@ https://miniwebtool.com/django-secret-key-generator/.
 
 ## <a id=7e9>5. Setting Up the Database</a> ##
 
-From what I understand `makemigrations` is used to populate, or at least
-construct, the structure of the database. To quote the FinSL-signbank docs on
-[Database migration](https://finsl-signbank.readthedocs.io/en/latest/installation.html#database-migration), the `makemigrations` command “First create[s]
-migrations for django flatpages app to add translation fields with
-django-modeltranslation”. Let’s run them using:
+In this section we'll set up the database schema (using what Django calls
+“**migrations**”) and populate **flatpages**.
+
+First, **migrations**:
+
+> Migrations are Django’s way of propagating changes you make to your models
+> (adding a field, deleting a model, etc.) into your database schema. They’re
+> designed to be mostly automatic, but you’ll need to know when to make
+> migrations, when to run them, and the common problems you might run into.
+> ([Django Documentation: Migrations])
+
+These are the Django commands related to migrations (here we'll be using
+`makemigration` and `migrate`):
+
+> * `migrate`, which is responsible for applying and unapplying migrations.
+> * `makemigrations`, which is responsible for creating new migrations based on the changes you have made to your models.
+> * `sqlmigrate`, which displays the SQL statements for a migration.
+> * `showmigrations`, which lists a project’s migrations and their status.
+
+**Flatpages**, then. – Flatpages are simple HTML pages which are stored in the
+database.
+
+> A flatpage is an object with a URL, title and content. Use it for one-off,
+> special-case pages, such as “About” or “Privacy Policy” pages, that you want
+> to store in a database but for which you don’t want to develop a custom
+> Django application.
+>
+> A flatpage can use a custom template or a default, systemwide flatpage
+> template. It can be associated with one, or multiple, sites.
+>
+> The content field may optionally be left blank if you prefer to put your
+> content in a custom template. ([Django Documentation: Flatpages])
+
+Awright, let’s run the commands. (This is the procedure described in the
+FinSL-signbank docs on [Database migration]).
 
 ``` sh
 source venv/bin/activate
 python bin/develop.py makemigrations
-```
-
-(When using an SQLite database and after running `makemigrations`, the database
-file is created but is zero bytes in siz). – Possibly this command populates
-some ‘migrations’ directories with stuff?)
-
-Next (following the [FinSL-Signbank docs](https://finsl-signbank.readthedocs.io/en/latest/installation.html#database-migration) again) well run the `migrate`
-command to apply the ‘migrations’ we previously created and ‘Load fixture for
-flatpages:’
-
-``` sh
 python bin/develop.py migrate
 python bin/develop.py loaddata flatpages_initial_data
 ```
 
-(In my SQLite scenario, the above `migrate` command adds data to the database,
-growing my database file from zero to about 700K in size.)
+(When using an SQLite database the database file is still zero bytes in size
+after running `makemigrations`, but the `migrate` command adds data to the
+database, growing my database file from zero to about 700K in size.)
 
 **Note:** You'll need to [fix faulty web page name in the
 database](Problems#a7b) if you're just created your database from scratch.
 
 * And at this point you might also want to do a [database restore](Database#73d).
+
+[Django Documentation: Migrations]: https://docs.djangoproject.com/en/4.2/topics/migrations/
+[Django Documentation: Flatpages]: https://docs.djangoproject.com/en/4.2/ref/contrib/flatpages/
+[Database migration]: https://finsl-signbank.readthedocs.io/en/latest/installation.html#database-migration
 
 
 ## <a id=89a>7. Create Django Admin User</a> ##
@@ -260,7 +284,7 @@ Signbank](Running#e7e).
 ## <a id=2c0>Django Admin Pages (Static Files)</a> ##
 
 Upon installing and loading the Django admin interface i noticed that
-stylesheets etc weren’t loaded. In the server config we had set up the
+stylesheets etc weren't loaded. In the server config we had set up the
 directory to be served statically as `finsl-signbank/signbank/static/` and the
 CSS file the frontend was trying to load could be found in one of the
 site-package directories created during the pip installation. In the end I did
