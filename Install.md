@@ -241,8 +241,8 @@ database.
 > The content field may optionally be left blank if you prefer to put your
 > content in a custom template. ([Django Documentation: Flatpages])
 
-Awright, let’s run the commands. (This is the procedure described in the
-FinSL-signbank docs on [Database migration]).
+Awright, let’s run the commands. (This procedure is also described in the
+[FinSL-signbank: Database migration] docs).
 
 ``` sh
 source venv/bin/activate
@@ -255,14 +255,16 @@ python bin/develop.py loaddata flatpages_initial_data
 after running `makemigrations`, but the `migrate` command adds data to the
 database, growing my database file from zero to about 700K in size.)
 
-**Note:** You'll need to [fix faulty web page name in the
-database](Problems#a7b) if you're just created your database from scratch.
+**Notes:**
 
-* And at this point you might also want to do a [database restore](Database#73d).
+* You'll might need to [fix faulty web page name in the database](Problems#a7b)
+  if you're just created your database from scratch.
+* At this point you might also want to do a [database restore](Database#73d) if
+  you have an earlier database dump that you want to proceed from.
 
 [Django Documentation: Migrations]: https://docs.djangoproject.com/en/4.2/topics/migrations/
 [Django Documentation: Flatpages]: https://docs.djangoproject.com/en/4.2/ref/contrib/flatpages/
-[Database migration]: https://finsl-signbank.readthedocs.io/en/latest/installation.html#database-migration
+[FinSL-signbank: Database migration]: https://finsl-signbank.readthedocs.io/en/latest/installation.html#database-migration
 
 
 ## <a id=89a>7. Create Django Admin User</a> ##
